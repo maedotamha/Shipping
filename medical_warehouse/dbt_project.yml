@@ -1,0 +1,46 @@
+# Name your project! Project names should be lowercase and use underscores as separators
+name: 'medical_warehouse'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'medical_warehouse'
+
+# These configurations specify where dbt should look for different types of files.
+model-paths: ['models']
+analysis-paths: ['analyses']
+test-paths: ['tests']
+data-paths: ['data']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+
+target-path: 'target'  # Directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - 'target'
+  - 'dbt_packages'
+
+# Configuring models
+models:
+  medical_warehouse:
+    staging:
+      materialized: view
+      schema: staging
+    marts:
+      materialized: table
+      schema: marts
+
+# Seed configurations
+seeds:
+  medical_warehouse:
+    schema: raw
+    +on_schema_change: fail
+
+# Testing configurations
+on-run-start:
+  - "CREATE SCHEMA IF NOT EXISTS staging"
+  - "CREATE SCHEMA IF NOT EXISTS marts"
+
+# Model configurations
+vars:
+  confidence_threshold: 0.5
+  min_view_count: 0

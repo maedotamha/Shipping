@@ -1,0 +1,48 @@
+# Core data processing
+pandas==2.1.4
+numpy==1.24.3
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# Telegram scraping
+telethon==1.33.5
+aiofiles==23.2.1
+
+# Data transformation
+dbt-postgres==1.7.7
+
+# Computer vision
+ultralytics==8.1.5
+opencv-python==4.8.1.78
+pillow==10.1.0
+torch==2.1.2
+torchvision==0.16.2
+
+# API
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+
+# Orchestration
+dagster==1.6.4
+dagster-webserver==1.6.4
+dagster-postgres==0.21.4
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+requests==2.31.0
+aiohttp==3.9.1
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.23.2
+
+# Development
+black==23.12.0
+flake8==6.1.0
+isort==5.13.2
+mypy==1.7.1
+
+# Logging
+python-json-logger==2.0.7
